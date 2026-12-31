@@ -121,6 +121,10 @@ echo ""
 progress_bar 6 8
 echo "[6/8] Installing dependencies..."
 npm install
+if [ -d "website" ]; then
+  echo "Installing website dependencies..."
+  (cd website && npm install)
+fi
 echo "Dependencies installed."
 
 # 7. Build the app.
@@ -128,6 +132,10 @@ echo ""
 progress_bar 7 8
 echo "[7/8] Building app..."
 npm run build
+if [ -d "website" ]; then
+  echo "Building website..."
+  (cd website && npm run build)
+fi
 echo "Build complete."
 
 # 8. Run database setup and create owner.
@@ -141,6 +149,7 @@ progress_bar 9 9
 echo "[9/9] Creating auto-restart service..."
 PROJECT_DIR="$(pwd)"
 NPM_PATH="$(command -v npm)"
+NODE_PATH="$(command -v node)"
 if [ "$(id -u)" -eq 0 ]; then SUDO=""; else SUDO="sudo"; fi
 if command -v systemctl >/dev/null 2>&1; then
   $SUDO tee /etc/systemd/system/billin.service >/dev/null <<SERVICE
@@ -163,6 +172,26 @@ SERVICE
   $SUDO systemctl enable postgresql redis-server billin >/dev/null 2>&1 || true
   $SUDO systemctl restart postgresql redis-server >/dev/null 2>&1 || true
   $SUDO systemctl enable --now billin >/dev/null 2>&1 || true
+  if [ -d "$PROJECT_DIR/website" ]; then
+    $SUDO tee /etc/systemd/system/billin-website.service >/dev/null <<WEBSITE
+[Unit]
+Description=Bill-In website
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=$PROJECT_DIR/website
+ExecStart=$NODE_PATH $PROJECT_DIR/website/node_modules/.bin/next start -H 0.0.0.0 -p 4174
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+WEBSITE
+    $SUDO systemctl daemon-reload
+    $SUDO systemctl enable billin-website >/dev/null 2>&1 || true
+    $SUDO systemctl restart billin-website >/dev/null 2>&1 || true
+  fi
   echo "Auto-restart service created and enabled."
 else
   echo "systemctl not found. Skipping service creation."
