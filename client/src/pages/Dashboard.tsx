@@ -74,11 +74,6 @@ export default function Dashboard() {
   const theme = getCachedTheme();
   useEffect(() => {
     let cancelled = false;
-    const previewUpdate = new URLSearchParams(window.location.search).get("previewUpdate") === "1";
-    if (previewUpdate) {
-      if (!cancelled) { setUpdateAvailable(true); setLatestVersion("1.1.0"); }
-      return;
-    }
     fetch("/api/version/check")
       .then(r => r.json())
       .then(d => { if (!cancelled) { setUpdateAvailable(!!d.updateAvailable); setLatestVersion(d.latest || null); } })
