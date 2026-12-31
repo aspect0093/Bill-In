@@ -1,6 +1,6 @@
 import path from "node:path";
 
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.0.1";
 
 export const JWT_SECRET: string = process.env.JWT_SECRET ?? "";
 if (!JWT_SECRET) throw new Error("JWT_SECRET is required. Add it to your .env file.");
