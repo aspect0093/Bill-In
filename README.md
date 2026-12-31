@@ -1,6 +1,6 @@
 # Bill-In
 
-![Bill-In](client/public/brand/bill-in-wordmark.png)
+![Bill-In](client/public/brand/bill-in-logo.png)
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Node 20+](https://img.shields.io/badge/Node-20%2B-green.svg)](https://nodejs.org/)
@@ -8,6 +8,13 @@
 [![Redis](https://img.shields.io/badge/Redis-DB%201-red.svg)](https://redis.io/)
 
 Bill-In is an open-source billing and inventory app for shop counters. Make a sale, print the receipt, and watch stock update automatically.
+
+## Screenshots
+
+![Dashboard](assets/screenshots/dashboard.webp)
+![Sales](assets/screenshots/sales.webp)
+![Inventory](assets/screenshots/inventory.webp)
+![Cart](assets/screenshots/cart.webp)
 
 ## Features
 
@@ -17,6 +24,7 @@ Bill-In is an open-source billing and inventory app for shop counters. Make a sa
 - Dashboard with revenue, top products, and low stock
 - Users and roles with permission keys
 - Settings for branding, currency, printer width, and theme
+- Auth settings, rate limiting, and security headers
 - One-command setup with PostgreSQL and Redis
 
 ## Quick start
@@ -43,16 +51,6 @@ Open `http://localhost:3001`. For development, use `npm run dev` and open `http:
 
 On Debian or Ubuntu, `setup.sh` installs PostgreSQL and Redis for you.
 
-## Manual setup
-
-```bash
-npm install
-cp .env.example .env
-# Edit .env with your PostgreSQL, Redis, and JWT values
-npx tsx setup.ts
-npm run dev
-```
-
 ## Update
 
 ```bash
@@ -60,6 +58,10 @@ npm run dev
 ```
 
 The update script backs up your data, pulls the latest code, installs dependencies, builds, and runs migrations.
+
+## Settings in the app
+
+SMTP settings, email templates, theme, roles, and other app settings are stored in the database. Change them from the app pages, not from `.env`.
 
 ## License
 
