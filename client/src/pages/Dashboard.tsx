@@ -109,7 +109,7 @@ export default function Dashboard() {
         <div className="mb-4 bg-card border border-primary rounded-lg p-3 space-y-1">
           <p className="text-sm font-semibold">New version {latestVersion} is available.</p>
           <p className="text-xs text-muted-foreground">Run the update command to upgrade.</p>
-          <a href="https://bill-in.aniflow.in/whats-new" target="_blank" rel="noopener noreferrer" className="inline-block mt-1 text-xs font-medium text-primary underline">See what's new</a>
+          <a href="https://bill-in.aniflow.in/whats-new" target="_blank" rel="noopener noreferrer" className="inline-block mt-2 px-3 py-1.5 rounded bg-primary text-primary-foreground text-xs font-medium">See what's new</a>
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
