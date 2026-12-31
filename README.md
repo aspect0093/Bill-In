@@ -1,6 +1,6 @@
 # Bill-In
 
-![Bill-In](client/public/brand/bill-in-icon-512.png)
+![Bill-In](client/public/brand/bill-in-wordmark.png)
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-orange.svg)](https://www.apache.org/licenses/LICENSE-2.0)
 [![Node 20+](https://img.shields.io/badge/Node-20%2B-green.svg)](https://nodejs.org/)
