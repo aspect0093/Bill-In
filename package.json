@@ -49,5 +49,6 @@
     "tsx": "^4.19.0",
     "typescript": "^5",
     "vite": "^6.0.0"
-  }
+  },
+  "description": "Fast, open source billing and inventory for shops and counters."
 }
