@@ -67,7 +67,7 @@ export async function generalRateLimit(req: Request, res: Response, next: NextFu
     if (count > cfg.max) {
       const ttl = await redis.ttl(key);
       res.setHeader("Retry-After", String(ttl > 0 ? ttl : cfg.windowSec));
-      return res.status(429).json({ error: "Too many requests. Please try again later." });
+      return res.status(429).json({ error: `Too many requests. Please try again in ${ttl > 0 ? ttl : cfg.windowSec} seconds.` });
     }
   } catch {
     // If Redis fails, allow the request.
@@ -97,7 +97,7 @@ export async function authRateLimit(req: Request, res: Response, next: NextFunct
       if (typeof data?.lockUntil === "number" && now < data.lockUntil) {
         const retry = Math.max(1, Math.ceil((data.lockUntil - now) / 1000));
         res.setHeader("Retry-After", String(retry));
-        return res.status(423).json({ error: "Too many attempts. Try again later." });
+        return res.status(423).json({ error: `Too many login attempts. Try again in ${retry} seconds.` });
       }
       if (typeof data?.lockUntil === "number" && now >= data.lockUntil) {
         await redis.del(key);
