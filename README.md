@@ -71,4 +71,3 @@ Apache License 2.0. See [LICENSE](LICENSE).
 
 - [Website](https://bill-in.aniflow.in)
 - [Documentation](https://bill-in.aniflow.in/docs)
-- [GitHub](https://github.com/aspect0093/Bill-In)
